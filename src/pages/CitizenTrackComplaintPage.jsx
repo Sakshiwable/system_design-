@@ -6,7 +6,7 @@ import { formatDateTime } from '../lib/format'
 
 const DUMMY_COMPLAINTS = [
   {
-    id: '181-23198',
+    id: 'GR-23198',
     citizen: 'Rahul Sharma',
     subject: 'No water supply for 3 days in our area',
     category: 'Water Supply',
@@ -25,7 +25,7 @@ const DUMMY_COMPLAINTS = [
     ],
   },
   {
-    id: '181-23145',
+    id: 'GR-23145',
     citizen: 'Rahul Sharma',
     subject: 'Street light not working near main road',
     category: 'Street Lighting',

@@ -13,8 +13,8 @@ import {
 
 export const DATA_KEY = 'portal181-data-v1'
 export const SESSION_KEY = 'portal181-session-v1'
-export const DEFAULT_PASSWORD = 'Portal@181'
-export const DEFAULT_EMAIL = 'admin.user@181.maharashtra.gov.in'
+export const DEFAULT_PASSWORD = 'Portal@2024'
+export const DEFAULT_EMAIL = 'admin.user@maharashtra.gov.in'
 
 export const SLA_HOURS = {
   Critical: 24,
@@ -25,7 +25,7 @@ export const SLA_HOURS = {
 
 export const PRIORITIES = ['Critical', 'High', 'Medium', 'Low']
 export const STATUSES = ['Pending', 'In Progress', 'Escalated', 'Resolved', 'Closed']
-export const CHANNELS = ['181 Helpline', 'Web Portal', 'Mobile App', 'Walk-in Centre']
+export const CHANNELS = ['Helpline', 'Web Portal', 'Mobile App', 'Walk-in Centre']
 export const LANGUAGES = ['English', 'Marathi']
 
 export const OFFICERS = [
@@ -97,7 +97,7 @@ export function defaultProfile() {
   return {
     name: 'Admin User',
     email: DEFAULT_EMAIL,
-    phone: '020 2550 0181',
+    phone: '020 2550 0100',
     designation: 'Grievance Redressal Officer',
     department: 'Directorate of Information Technology',
     office: 'Mantralaya, Mumbai',

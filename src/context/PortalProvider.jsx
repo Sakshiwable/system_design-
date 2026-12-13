@@ -7,8 +7,8 @@ import { suggestOfficer } from '../lib/analytics'
 import { OFFICERS } from '../data/constants'
 
 const CITIZEN_CREDS = [
-  { email: 'citizen@example.com', password: 'Citizen@181', name: 'Rahul Sharma', phone: '9876543210' },
-  { email: 'priya.patil@gmail.com', password: 'Citizen@181', name: 'Priya Patil', phone: '9823456789' },
+  { email: 'citizen@example.com', password: 'Citizen@2024', name: 'Rahul Sharma', phone: '9876543210' },
+  { email: 'priya.patil@gmail.com', password: 'Citizen@2024', name: 'Priya Patil', phone: '9823456789' },
 ]
 
 export function PortalProvider({ children }) {
@@ -16,7 +16,7 @@ export function PortalProvider({ children }) {
   const [data, setData] = useState(initialLoad.state)
   const [session, setSession] = useState(() => readSession())
   const [citizenSession, setCitizenSession] = useState(() => {
-    try { return JSON.parse(sessionStorage.getItem('citizen-session-181') || 'null') } catch { return null }
+    try { return JSON.parse(sessionStorage.getItem('citizen-session-gr') || 'null') } catch { return null }
   })
   const [toasts, setToasts] = useState([])
   const [selectedComplaintId, setSelectedComplaintId] = useState(null)
@@ -62,14 +62,14 @@ export function PortalProvider({ children }) {
     )
     if (!found) return { ok: false, error: 'Invalid citizen email or password.' }
     const sess = { email: found.email, name: found.name, phone: found.phone, signedInAt: new Date().toISOString() }
-    sessionStorage.setItem('citizen-session-181', JSON.stringify(sess))
+    sessionStorage.setItem('citizen-session-gr', JSON.stringify(sess))
     setCitizenSession(sess)
     pushToast(`Welcome, ${found.name}!`, 'success', 'Citizen Sign In')
     return { ok: true }
   }, [pushToast])
 
   const citizenLogout = useCallback(() => {
-    sessionStorage.removeItem('citizen-session-181')
+    sessionStorage.removeItem('citizen-session-gr')
     setCitizenSession(null)
     pushToast('You have been signed out.', 'info', 'Signed Out')
   }, [pushToast])
@@ -102,7 +102,7 @@ export function PortalProvider({ children }) {
     clearSession()
     setSession(null)
     setSelectedComplaintId(null)
-    pushToast('You have been securely signed out of the 181 desk.', 'info', 'Signed Out')
+    pushToast('You have been securely signed out of the desk.', 'info', 'Signed Out')
   }, [pushToast])
 
   const setActivePage = useCallback((page) => {
@@ -127,10 +127,10 @@ export function PortalProvider({ children }) {
     (payload) => {
       const now = new Date().toISOString()
       const maxNum = data.complaints.reduce((max, item) => {
-        const num = Number(String(item.id).replace('181-', ''))
+        const num = Number(String(item.id).replace('GR-', ''))
         return Number.isFinite(num) && num > max ? num : max
       }, 23200)
-      const id = `181-${maxNum + 1}`
+      const id = `GR-${maxNum + 1}`
       const priority = payload.priority || 'Medium'
       const slaHours = data.profile?.sla?.[priority] ?? SLA_HOURS[priority] ?? 48
       const officer = payload.officer || suggestOfficer(data.complaints, OFFICERS)
@@ -146,7 +146,7 @@ export function PortalProvider({ children }) {
         status: 'Pending',
         subject: payload.subject.trim(),
         description: payload.description.trim(),
-        channel: payload.channel || '181 Helpline',
+        channel: payload.channel || 'Helpline',
         officer,
         createdAt: now,
         updatedAt: now,
@@ -156,7 +156,7 @@ export function PortalProvider({ children }) {
           {
             at: now,
             label: 'Registered',
-            detail: `Received through ${payload.channel || '181 Helpline'} and assigned to ${officer}.`,
+            detail: `Received through ${payload.channel || 'Helpline'} and assigned to ${officer}.`,
           },
         ],
         notes: [],
@@ -324,7 +324,7 @@ export function PortalProvider({ children }) {
             ...item,
             feedback: {
               rating: Number(rating),
-              comment: String(comment || '').trim() || 'Citizen confirmed resolution via 181 follow-up call.',
+              comment: String(comment || '').trim() || 'Citizen confirmed resolution via follow-up call.',
               at: now,
               reply: null,
             },

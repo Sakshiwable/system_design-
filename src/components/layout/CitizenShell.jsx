@@ -34,7 +34,7 @@ function CitizenSidebar({ activePage, setActivePage, mobileOpen, onCloseMobile }
           <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/12 text-white shadow-inner ring-1 ring-white/20">
             <ShieldCheck className="h-5 w-5 text-amber-300" />
             <span className="absolute -right-1 -bottom-1 rounded-md bg-amber-400 px-1 py-0.2 text-[9px] font-extrabold text-royal-950 shadow-xs">
-              181
+              GR
             </span>
           </div>
           <div className="min-w-0">

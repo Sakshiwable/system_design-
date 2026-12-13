@@ -245,7 +245,7 @@ export function CreateComplaintModal() {
     <Modal
       open={isCreateOpen}
       onClose={() => setIsCreateOpen(false)}
-      title="Register New 181 Complaint"
+      title="Register New Complaint"
       subtitle="Log a citizen grievance and auto-assign an SLA service window."
       maxWidth="max-w-2xl"
     >
