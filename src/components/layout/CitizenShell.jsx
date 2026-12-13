@@ -165,7 +165,7 @@ export function CitizenShell({ children, activePage, setActivePage }) {
               <h1 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
                 {CITIZEN_NAV.find((n) => n.id === activePage)?.label || 'Citizen Portal'}
               </h1>
-              <p className="hidden text-xs text-slate-500 sm:block">181 Citizen Grievance &amp; Feedback Portal</p>
+              <p className="hidden text-xs text-slate-500 sm:block">Citizen Grievance &amp; Feedback Portal</p>
             </div>
           </div>
         </header>
